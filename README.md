@@ -12,7 +12,7 @@ In Pakistan, roughly 20–35% of COD e-commerce orders are refused at the door o
 | Expected saving | `PKR 214` vs. shipping blindly |
 | Reasons | ▲ Unverified phone · ▲ Vague address ("near masjid") · ▲ 2 AM Instagram order · ▼ Loyal customer |
 
-[![CI](https://github.com/<your-username>/codshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/<your-username>/codshield-ai/actions) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange) ![Vercel](https://img.shields.io/badge/deploy-Vercel-black)
+[![CI](https://github.com/rabelfatima1010-cmd/codshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rabelfatima1010-cmd/codshield-ai/actions) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange) ![Vercel](https://img.shields.io/badge/deploy-Vercel-black)
 
 **Live demo:** `https://<your-deployment>.vercel.app` · **API:** `POST /api/predict`
 
