@@ -1,0 +1,201 @@
+order_id,city,order_value,items_count,category,channel,customer_prior_orders,customer_prior_returns,account_age_days,order_hour,is_weekend,discount_pct,address,phone_verified,partial_advance
+ORD-100000,Rawalpindi,23940.0,2,electronics,website,0,0,5,13,0,40,"House 723, Street 30, Shah Rukn-e-Alam, Rawalpindi",1,0
+ORD-100001,Faisalabad,3600.0,1,beauty,social,0,0,11,9,0,40,"House 363, Street 35, Johar Town, Faisalabad",1,0
+ORD-100002,Rawalpindi,5880.0,5,beauty,website,0,0,14,18,1,20,"House 261, Street 18, Model Town, Rawalpindi, near KFC",0,0
+ORD-100003,Other,3880.0,2,beauty,social,0,0,31,18,0,20,"House 263, Street 11, Johar Town, Other, near Imtiaz Store",1,0
+ORD-100004,Multan,2540.0,3,accessories,whatsapp,8,2,165,11,0,0,"House 106, Street 9, Clifton Block 2, Multan",1,0
+ORD-100005,Faisalabad,1980.0,1,fashion,website,1,0,320,21,1,0,"Shah Rukn-e-Alam near Allied Bank, Faisalabad",1,0
+ORD-100006,Lahore,1880.0,2,accessories,marketplace,1,1,79,9,0,25,"House 248, Street 18, Shah Rukn-e-Alam, Lahore",1,0
+ORD-100007,Faisalabad,10650.0,2,fashion,website,5,1,56,18,1,0,"House 760, Street 13, Satellite Town, Faisalabad",1,0
+ORD-100008,Rawalpindi,3100.0,1,home,website,0,0,2,10,0,0,"House 463, Street 25, Korangi, Rawalpindi",1,0
+ORD-100009,Multan,12690.0,2,home,website,0,0,23,21,0,0,"House 423, Street 18, Saddar, Multan",1,0
+ORD-100010,Other,960.0,1,beauty,marketplace,0,0,11,21,1,0,"House 484, Street 28, Gulshan-e-Iqbal, Other",0,0
+ORD-100011,Lahore,1710.0,1,fashion,social,0,0,7,8,0,10,Saddar Lahore,0,0
+ORD-100012,Lahore,4160.0,1,beauty,marketplace,2,0,439,17,0,0,Lahore,1,0
+ORD-100013,Islamabad,3230.0,1,fashion,marketplace,0,0,1,19,0,0,"House 666, Street 9, Johar Town, Islamabad",1,0
+ORD-100014,Lahore,6100.0,3,fashion,whatsapp,0,0,24,19,0,50,"Wapda Town near Imtiaz Store, Lahore",1,0
+ORD-100015,Lahore,22080.0,3,home,marketplace,0,0,2,0,0,60,near main chowk,0,0
+ORD-100016,Other,12740.0,1,electronics,social,4,1,518,19,0,20,"House 465, Street 39, Hayatabad, Other, near City Hospital",0,0
+ORD-100017,Lahore,5430.0,2,fashion,social,0,0,8,15,0,0,"DHA Phase 5 near Jamia Masjid, Lahore",0,0
+ORD-100018,Hyderabad,6670.0,1,home,whatsapp,1,0,237,9,1,0,"House 183, Street 9, Iqbal Town, Hyderabad, near Imtiaz Store",0,1
+ORD-100019,Karachi,5850.0,1,electronics,social,6,3,271,8,1,30,"House 190, Street 12, Hayatabad, Karachi",1,0
+ORD-100020,Lahore,1920.0,1,beauty,website,5,1,86,9,0,0,"House 188, Street 21, Johar Town, Lahore, near petrol pump",1,0
+ORD-100021,Peshawar,4050.0,1,fashion,whatsapp,0,0,8,11,0,0,"House 692, Street 23, Gulshan-e-Iqbal, Peshawar",0,0
+ORD-100022,Islamabad,2840.0,1,fashion,website,4,0,216,18,0,0,"Johar Town near Bilal Masjid, Islamabad",1,0
+ORD-100023,Gujranwala,4700.0,1,fashion,whatsapp,1,0,246,17,1,40,"Gulshan-e-Iqbal near Allied Bank, Gujranwala",1,0
+ORD-100024,Islamabad,2600.0,2,fashion,marketplace,0,0,18,18,0,50,"House 867, Street 10, Cantt, Islamabad",0,0
+ORD-100025,Multan,8530.0,2,beauty,website,4,1,309,14,0,50,Flat 16 Korangi,1,0
+ORD-100026,Faisalabad,1670.0,1,beauty,website,0,0,9,18,0,0,"Saddar near Govt School, Faisalabad",1,0
+ORD-100027,Faisalabad,1780.0,2,accessories,social,0,0,13,10,0,15,"Saddar near Imtiaz Store, Faisalabad",0,0
+ORD-100028,Multan,3800.0,2,beauty,website,3,0,354,23,0,0,"House 682, Street 38, Cantt, Multan",1,0
+ORD-100029,Rawalpindi,3870.0,2,accessories,website,4,0,274,16,0,30,"Satellite Town near Govt School, Rawalpindi",1,0
+ORD-100030,Karachi,3620.0,2,fashion,social,6,1,268,13,0,0,"Korangi near Imtiaz Store, Karachi",1,0
+ORD-100031,Karachi,3320.0,1,fashion,whatsapp,2,1,470,5,0,0,"House 124, Street 7, Korangi, Karachi",1,0
+ORD-100032,Lahore,2890.0,1,fashion,whatsapp,8,4,296,8,0,60,"House 27, Street 33, Clifton Block 2, Lahore, near Jamia Masjid",0,0
+ORD-100033,Karachi,11660.0,4,electronics,social,3,0,202,13,0,25,"House 775, Street 3, Gulshan-e-Iqbal, Karachi",1,1
+ORD-100034,Karachi,17100.0,3,electronics,whatsapp,1,1,461,23,0,0,"House 777, Street 7, Johar Town, Karachi, near KFC",1,0
+ORD-100035,Lahore,4780.0,1,home,whatsapp,0,0,31,11,0,40,"Clifton Block 2 near petrol pump, Lahore",1,0
+ORD-100036,Faisalabad,5800.0,2,fashion,social,0,0,6,11,1,10,near Imtiaz Store,1,1
+ORD-100037,Lahore,1840.0,1,beauty,social,0,0,13,13,0,30,"Nazimabad near Allied Bank, Lahore",0,0
+ORD-100038,Hyderabad,3350.0,2,accessories,marketplace,0,0,11,17,0,25,"Satellite Town near Bilal Masjid, Hyderabad",1,0
+ORD-100039,Other,7910.0,4,fashion,website,5,0,168,15,0,10,"House 310, Street 1, Cantt, Other, near Govt School",0,0
+ORD-100040,Lahore,9640.0,3,beauty,social,0,0,11,14,0,50,"House 350, Street 30, Shah Rukn-e-Alam, Lahore",1,0
+ORD-100041,Lahore,4330.0,3,beauty,social,4,0,222,16,0,10,"Peoples Colony near petrol pump, Lahore",0,0
+ORD-100042,Peshawar,4070.0,2,beauty,social,0,0,2,13,1,0,"House 586, Street 8, Korangi, Peshawar",0,0
+ORD-100043,Faisalabad,2790.0,1,beauty,social,5,1,184,19,0,50,"House 376, Street 7, Nazimabad, Faisalabad",1,0
+ORD-100044,Hyderabad,11580.0,2,electronics,social,6,4,115,8,0,0,"House 251, Street 16, Korangi, Hyderabad, near Govt School",0,0
+ORD-100045,Multan,23720.0,3,electronics,whatsapp,3,0,297,4,0,50,Saddar Multan,1,0
+ORD-100046,Lahore,10260.0,2,fashion,social,4,0,203,13,0,20,Flat 16 Nazimabad,0,0
+ORD-100047,Other,10050.0,1,home,website,9,5,128,21,0,0,"House 6, Street 4, Nazimabad, Other",1,0
+ORD-100048,Faisalabad,3570.0,4,accessories,social,1,0,407,13,0,0,"Hayatabad near Allied Bank, Faisalabad",0,1
+ORD-100049,Peshawar,2770.0,1,fashion,whatsapp,7,0,616,23,0,0,"House 621, Street 10, Nazimabad, Peshawar",1,0
+ORD-100050,Peshawar,6800.0,3,fashion,marketplace,0,0,27,13,0,40,G-11/2,1,0
+ORD-100051,Hyderabad,3050.0,2,accessories,website,0,0,25,15,1,40,"Bahria Town near Bilal Masjid, Hyderabad",1,0
+ORD-100052,Hyderabad,3160.0,2,fashion,social,0,0,32,17,0,15,"Model Town near Govt School, Hyderabad",1,0
+ORD-100053,Islamabad,960.0,1,accessories,website,0,0,19,14,0,25,"House 471, Street 5, DHA Phase 5, Islamabad",1,0
+ORD-100054,Karachi,2160.0,1,accessories,website,1,0,369,23,0,0,"House 584, Street 32, Model Town, Karachi, near Imtiaz Store",1,0
+ORD-100055,Rawalpindi,6810.0,2,home,social,0,0,1,20,0,25,"House 760, Street 20, Satellite Town, Rawalpindi",1,0
+ORD-100056,Other,6020.0,2,fashion,website,0,0,26,22,0,20,"House 755, Street 38, Nazimabad, Other",1,0
+ORD-100057,Karachi,18610.0,4,home,marketplace,0,0,75,12,1,0,"House 220, Street 13, DHA Phase 5, Karachi",1,0
+ORD-100058,Hyderabad,1250.0,1,beauty,website,9,2,507,19,0,25,"House 125, Street 22, Cantt, Hyderabad",1,0
+ORD-100059,Multan,5270.0,1,home,marketplace,2,1,169,0,1,0,"House 579, Street 35, Hayatabad, Multan, near Bilal Masjid",0,0
+ORD-100060,Peshawar,27020.0,2,electronics,website,0,0,2,22,0,50,near Jamia Masjid,1,0
+ORD-100061,Lahore,5890.0,3,fashion,website,3,0,112,11,0,50,"House 769, Street 12, Iqbal Town, Lahore",0,0
+ORD-100062,Karachi,4230.0,4,accessories,whatsapp,0,0,0,9,0,40,"House 193, Street 2, Bahria Town, Karachi, near Jamia Masjid",0,0
+ORD-100063,Lahore,7380.0,3,beauty,website,7,1,41,17,0,10,"House 710, Street 1, Satellite Town, Lahore",0,0
+ORD-100064,Multan,7200.0,4,fashion,website,7,3,137,14,0,25,"House 537, Street 16, Satellite Town, Multan",1,0
+ORD-100065,Islamabad,4040.0,3,fashion,marketplace,1,1,176,15,1,0,Saddar,1,1
+ORD-100066,Lahore,6510.0,2,beauty,marketplace,0,0,0,14,0,0,Korangi Lahore,0,0
+ORD-100067,Islamabad,2040.0,2,fashion,social,5,1,175,14,0,25,"House 570, Street 21, Hayatabad, Islamabad, near Jamia Masjid",1,0
+ORD-100068,Quetta,8730.0,3,beauty,social,7,2,30,17,0,30,"House 408, Street 28, Model Town, Quetta",1,0
+ORD-100069,Lahore,4740.0,2,beauty,website,2,0,364,10,0,0,"House 738, Street 11, G-11/2, Lahore",0,0
+ORD-100070,Faisalabad,1810.0,2,accessories,whatsapp,7,0,142,15,0,50,"Korangi near petrol pump, Faisalabad",0,1
+ORD-100071,Islamabad,2160.0,2,accessories,marketplace,3,2,122,21,0,50,"Gulshan-e-Iqbal near City Hospital, Islamabad",1,0
+ORD-100072,Other,2050.0,2,fashion,website,0,0,33,10,0,0,"Cantt near Jamia Masjid, Other",1,1
+ORD-100073,Gujranwala,13900.0,2,electronics,website,0,0,7,4,0,15,"Bahria Town near Bilal Masjid, Gujranwala",1,1
+ORD-100074,Quetta,2860.0,1,accessories,website,0,0,3,10,0,60,"Model Town near main chowk, Quetta",0,0
+ORD-100075,Faisalabad,1700.0,1,accessories,whatsapp,0,0,5,21,0,10,Gulshan-e-Iqbal,0,0
+ORD-100076,Islamabad,2380.0,2,fashion,social,0,0,10,14,0,0,"House 102, Street 36, Satellite Town, Islamabad, near Bilal Masjid",1,0
+ORD-100077,Peshawar,4470.0,1,home,marketplace,0,0,13,21,0,20,Flat 18 Johar Town,0,1
+ORD-100078,Gujranwala,5880.0,1,home,marketplace,4,1,147,9,0,40,"House 800, Street 19, Satellite Town, Gujranwala",1,0
+ORD-100079,Karachi,2910.0,2,accessories,website,3,1,252,22,0,20,"House 782, Street 6, Saddar, Karachi",1,0
+ORD-100080,Karachi,1930.0,2,accessories,marketplace,4,1,286,22,0,10,"House 124, Street 1, Hayatabad, Karachi",0,0
+ORD-100081,Islamabad,830.0,1,accessories,marketplace,2,0,36,9,0,10,"Gulshan-e-Iqbal near Govt School, Islamabad",0,0
+ORD-100082,Lahore,3990.0,2,accessories,social,7,2,317,4,1,30,"House 428, Street 7, DHA Phase 5, Lahore",1,0
+ORD-100083,Gujranwala,3600.0,1,fashion,social,0,0,13,16,0,30,"House 292, Street 17, G-11/2, Gujranwala, near main chowk",1,1
+ORD-100084,Lahore,1400.0,1,accessories,social,6,0,107,20,1,0,"G-11/2 near KFC, Lahore",1,0
+ORD-100085,Other,7520.0,2,fashion,social,3,0,778,12,0,15,Shah Rukn-e-Alam Other,1,0
+ORD-100086,Rawalpindi,3360.0,1,beauty,website,6,0,268,17,0,20,"House 836, Street 24, Cantt, Rawalpindi, near Bilal Masjid",1,0
+ORD-100087,Sialkot,1090.0,1,accessories,marketplace,5,1,97,2,0,20,"Wapda Town near City Hospital, Sialkot",0,0
+ORD-100088,Islamabad,25770.0,3,electronics,website,0,0,49,20,1,0,"House 750, Street 21, Johar Town, Islamabad",0,0
+ORD-100089,Peshawar,11190.0,4,accessories,marketplace,0,0,5,15,0,25,"House 723, Street 17, DHA Phase 5, Peshawar",0,0
+ORD-100090,Other,8920.0,3,beauty,website,5,2,276,22,0,0,Flat 12 Clifton Block 2,1,0
+ORD-100091,Karachi,3240.0,2,beauty,whatsapp,0,0,23,21,1,30,"House 216, Street 29, Wapda Town, Karachi, near Bilal Masjid",1,1
+ORD-100092,Lahore,2600.0,3,beauty,marketplace,0,0,9,20,0,0,"House 158, Street 6, Cantt, Lahore",1,0
+ORD-100093,Rawalpindi,3260.0,1,fashion,marketplace,0,0,1,12,0,0,"Hayatabad near petrol pump, Rawalpindi",0,0
+ORD-100094,Lahore,7530.0,2,accessories,social,11,1,862,13,1,0,"House 407, Street 2, Korangi, Lahore",1,0
+ORD-100095,Sialkot,9790.0,1,home,website,1,0,231,10,0,60,"House 539, Street 9, Clifton Block 2, Sialkot",0,0
+ORD-100096,Other,1680.0,3,accessories,social,0,0,3,13,1,0,"Clifton Block 2 near Govt School, Other",1,0
+ORD-100097,Faisalabad,10140.0,1,fashion,social,2,0,92,11,0,40,near Bilal Masjid,0,0
+ORD-100098,Karachi,3960.0,2,fashion,marketplace,5,1,107,17,0,0,Flat 3 Saddar,1,0
+ORD-100099,Lahore,8470.0,2,home,website,0,0,3,16,1,10,"Iqbal Town near Jamia Masjid, Lahore",1,0
+ORD-100100,Lahore,4070.0,2,fashion,social,0,0,22,16,0,60,"Hayatabad near Jamia Masjid, Lahore",1,0
+ORD-100101,Multan,7500.0,3,home,website,7,0,448,23,0,0,Multan,1,0
+ORD-100102,Lahore,2710.0,1,beauty,website,9,3,124,3,0,25,near petrol pump,1,0
+ORD-100103,Karachi,2050.0,1,accessories,website,5,1,597,9,1,0,"House 428, Street 39, G-11/2, Karachi, near Imtiaz Store",0,0
+ORD-100104,Rawalpindi,1100.0,1,accessories,website,2,0,408,3,1,0,Flat 19 Gulshan-e-Iqbal,1,1
+ORD-100105,Lahore,5420.0,2,fashion,whatsapp,5,1,31,23,1,15,Lahore,0,0
+ORD-100106,Rawalpindi,3940.0,2,fashion,social,3,0,296,23,0,30,"Gulshan-e-Iqbal near City Hospital, Rawalpindi",1,0
+ORD-100107,Lahore,3230.0,1,fashion,social,1,0,38,18,0,0,"House 197, Street 4, Gulshan-e-Iqbal, Lahore",0,0
+ORD-100108,Hyderabad,2210.0,1,beauty,whatsapp,0,0,7,17,0,0,"House 830, Street 20, Cantt, Hyderabad, near petrol pump",0,0
+ORD-100109,Lahore,2230.0,1,fashion,website,3,0,594,15,0,15,"Bahria Town near Allied Bank, Lahore",0,0
+ORD-100110,Quetta,13010.0,2,electronics,social,0,0,10,20,0,0,"House 251, Street 31, Hayatabad, Quetta",0,0
+ORD-100111,Karachi,9160.0,2,fashion,social,3,1,76,4,0,20,"House 749, Street 13, Korangi, Karachi, near Jamia Masjid",0,0
+ORD-100112,Hyderabad,8800.0,3,fashion,website,4,0,180,3,0,15,Nazimabad,1,0
+ORD-100113,Other,2040.0,2,accessories,marketplace,0,0,5,18,1,15,"Korangi near main chowk, Other",0,0
+ORD-100114,Lahore,6760.0,2,home,social,4,0,38,16,0,0,"House 568, Street 31, DHA Phase 5, Lahore, near Govt School",0,0
+ORD-100115,Other,2260.0,1,beauty,website,0,0,26,9,1,15,"Peoples Colony near Allied Bank, Other",1,0
+ORD-100116,Multan,17440.0,3,electronics,website,0,0,20,15,0,0,"House 811, Street 11, Satellite Town, Multan, near Govt School",1,0
+ORD-100117,Faisalabad,1360.0,1,beauty,social,4,1,61,1,0,60,Flat 27 Iqbal Town,1,0
+ORD-100118,Lahore,3170.0,2,beauty,whatsapp,8,0,359,21,0,15,"House 453, Street 36, Iqbal Town, Lahore, near Allied Bank",0,0
+ORD-100119,Peshawar,4200.0,1,fashion,social,5,1,121,20,1,40,Flat 16 Shah Rukn-e-Alam,0,0
+ORD-100120,Islamabad,1840.0,2,accessories,website,4,0,71,22,1,30,"Clifton Block 2 near Imtiaz Store, Islamabad",0,0
+ORD-100121,Faisalabad,2720.0,3,fashion,whatsapp,0,0,5,19,1,40,"House 19, Street 29, G-11/2, Faisalabad, near City Hospital",0,0
+ORD-100122,Rawalpindi,11080.0,3,fashion,whatsapp,4,1,72,22,0,20,"Model Town near petrol pump, Rawalpindi",0,0
+ORD-100123,Hyderabad,4420.0,1,fashion,social,5,2,102,23,1,0,"House 201, Street 12, Gulshan-e-Iqbal, Hyderabad, near main chowk",0,0
+ORD-100124,Rawalpindi,4810.0,2,accessories,social,8,1,57,20,1,0,Model Town Rawalpindi,1,0
+ORD-100125,Lahore,17120.0,3,fashion,whatsapp,5,1,40,4,1,60,Lahore,1,1
+ORD-100126,Lahore,7880.0,1,fashion,website,9,2,586,21,1,0,"House 836, Street 27, Shah Rukn-e-Alam, Lahore",1,0
+ORD-100127,Faisalabad,2450.0,1,beauty,website,0,0,14,22,1,30,near petrol pump,1,0
+ORD-100128,Other,3260.0,1,beauty,social,2,1,202,13,0,40,Hayatabad Other,0,0
+ORD-100129,Karachi,4870.0,2,fashion,marketplace,0,0,4,2,1,0,"House 744, Street 31, Clifton Block 2, Karachi, near Jamia Masjid",0,0
+ORD-100130,Karachi,3170.0,2,accessories,website,10,5,595,14,0,0,"House 146, Street 30, Wapda Town, Karachi, near City Hospital",1,0
+ORD-100131,Islamabad,4290.0,1,fashion,website,3,1,516,10,0,60,"Bahria Town near Allied Bank, Islamabad",0,0
+ORD-100132,Karachi,19280.0,2,electronics,website,3,0,156,18,0,0,"House 446, Street 5, Nazimabad, Karachi, near KFC",1,1
+ORD-100133,Other,3060.0,2,beauty,marketplace,0,0,21,0,1,0,"House 485, Street 24, Wapda Town, Other",1,0
+ORD-100134,Faisalabad,3130.0,1,beauty,social,3,1,128,11,0,0,Flat 28 Satellite Town,0,0
+ORD-100135,Sialkot,13390.0,3,electronics,marketplace,0,0,13,22,0,15,"House 315, Street 27, Satellite Town, Sialkot",1,0
+ORD-100136,Sialkot,1850.0,1,fashion,whatsapp,5,2,76,13,0,50,Flat 4 Iqbal Town,1,0
+ORD-100137,Karachi,8940.0,1,electronics,social,0,0,18,19,0,50,"Hayatabad near main chowk, Karachi",0,0
+ORD-100138,Gujranwala,21850.0,2,electronics,whatsapp,6,0,707,3,1,15,Nazimabad,1,0
+ORD-100139,Islamabad,5030.0,2,home,whatsapp,4,0,195,9,0,20,"Clifton Block 2 near KFC, Islamabad",1,0
+ORD-100140,Lahore,2890.0,4,accessories,marketplace,0,0,6,19,0,15,"House 23, Street 23, Satellite Town, Lahore, near Bilal Masjid",1,0
+ORD-100141,Gujranwala,7540.0,3,accessories,social,1,0,115,4,0,0,"House 650, Street 20, Satellite Town, Gujranwala, near main chowk",0,0
+ORD-100142,Sialkot,2270.0,2,accessories,marketplace,1,0,49,20,1,50,Flat 8 Hayatabad,0,0
+ORD-100143,Gujranwala,8920.0,1,electronics,social,0,0,31,17,1,60,"Peoples Colony near petrol pump, Gujranwala",1,0
+ORD-100144,Gujranwala,8210.0,2,fashion,social,3,0,356,21,1,25,"House 256, Street 21, Johar Town, Gujranwala",1,0
+ORD-100145,Other,3920.0,2,beauty,marketplace,0,0,11,15,0,0,"House 833, Street 28, Korangi, Other, near Jamia Masjid",1,0
+ORD-100146,Lahore,7150.0,1,fashion,website,9,0,53,21,0,0,Gulshan-e-Iqbal Lahore,0,0
+ORD-100147,Lahore,13350.0,2,electronics,website,4,1,159,19,0,0,"House 492, Street 15, Nazimabad, Lahore",1,0
+ORD-100148,Karachi,2000.0,1,beauty,social,0,0,6,2,1,0,Bahria Town,1,0
+ORD-100149,Quetta,7090.0,1,home,social,0,0,17,11,0,0,"House 712, Street 11, Iqbal Town, Quetta, near main chowk",0,0
+ORD-100150,Lahore,6090.0,2,beauty,website,2,0,516,5,0,0,"Korangi near Imtiaz Store, Lahore",1,0
+ORD-100151,Peshawar,4800.0,2,fashion,marketplace,4,0,38,13,0,15,"Satellite Town near Allied Bank, Peshawar",1,0
+ORD-100152,Sialkot,1400.0,2,accessories,social,4,0,72,19,0,30,near Bilal Masjid,0,0
+ORD-100153,Lahore,6480.0,1,electronics,social,16,9,626,16,1,0,"House 481, Street 1, Johar Town, Lahore, near KFC",1,0
+ORD-100154,Other,1500.0,2,accessories,marketplace,0,0,0,19,0,0,"G-11/2 near Jamia Masjid, Other",1,0
+ORD-100155,Faisalabad,3000.0,1,fashion,website,0,0,0,22,1,50,"House 834, Street 29, Satellite Town, Faisalabad, near Jamia Masjid",0,0
+ORD-100156,Other,5290.0,2,fashion,website,3,2,99,22,1,60,"House 635, Street 13, Bahria Town, Other, near Jamia Masjid",1,0
+ORD-100157,Rawalpindi,1430.0,1,accessories,social,0,0,1,14,1,0,"House 191, Street 27, DHA Phase 5, Rawalpindi, near Jamia Masjid",1,0
+ORD-100158,Other,9940.0,2,fashion,marketplace,4,1,114,22,1,0,"House 260, Street 34, Johar Town, Other, near Govt School",0,0
+ORD-100159,Rawalpindi,3240.0,1,fashion,whatsapp,3,2,106,16,1,0,"House 829, Street 10, Iqbal Town, Rawalpindi",0,0
+ORD-100160,Sialkot,23430.0,2,electronics,marketplace,6,3,226,9,0,0,"House 445, Street 7, Gulshan-e-Iqbal, Sialkot, near KFC",0,0
+ORD-100161,Lahore,2840.0,3,accessories,social,5,0,380,16,1,0,"House 595, Street 20, Shah Rukn-e-Alam, Lahore",1,0
+ORD-100162,Karachi,3190.0,1,fashion,whatsapp,3,1,36,11,0,0,Flat 21 Shah Rukn-e-Alam,1,0
+ORD-100163,Quetta,16890.0,1,electronics,social,9,1,326,23,0,0,near Govt School,0,0
+ORD-100164,Karachi,1380.0,1,beauty,website,3,2,91,16,0,60,"House 397, Street 6, Johar Town, Karachi",0,0
+ORD-100165,Other,1100.0,1,beauty,website,0,0,3,12,0,60,Flat 17 Gulshan-e-Iqbal,0,0
+ORD-100166,Faisalabad,2210.0,1,fashion,marketplace,4,0,152,8,1,15,"Korangi near Allied Bank, Faisalabad",0,0
+ORD-100167,Lahore,11260.0,3,home,whatsapp,0,0,10,13,0,30,Flat 24 Peoples Colony,1,0
+ORD-100168,Hyderabad,3040.0,3,beauty,social,2,0,224,2,0,25,"House 421, Street 35, Bahria Town, Hyderabad",1,0
+ORD-100169,Other,2700.0,2,accessories,website,5,3,103,15,0,50,"House 601, Street 12, Gulshan-e-Iqbal, Other, near City Hospital",1,0
+ORD-100170,Islamabad,2990.0,1,accessories,whatsapp,0,0,1,10,0,10,"Korangi near Jamia Masjid, Islamabad",0,0
+ORD-100171,Peshawar,11000.0,1,electronics,website,0,0,0,3,1,10,Bahria Town,1,0
+ORD-100172,Islamabad,2800.0,1,fashion,social,0,0,8,12,0,20,near main chowk,1,0
+ORD-100173,Karachi,11520.0,2,fashion,social,3,0,195,19,0,20,"House 814, Street 2, Wapda Town, Karachi, near Allied Bank",0,0
+ORD-100174,Karachi,8080.0,1,home,marketplace,0,0,12,22,1,25,"House 600, Street 21, Korangi, Karachi",0,0
+ORD-100175,Gujranwala,25210.0,2,electronics,marketplace,0,0,4,12,0,0,near City Hospital,1,0
+ORD-100176,Islamabad,4000.0,2,beauty,marketplace,0,0,3,23,0,0,"Satellite Town near City Hospital, Islamabad",1,0
+ORD-100177,Lahore,3330.0,2,accessories,social,3,0,482,1,0,60,"Clifton Block 2 near Allied Bank, Lahore",1,0
+ORD-100178,Lahore,9350.0,4,home,whatsapp,0,0,4,18,1,0,"House 115, Street 13, Iqbal Town, Lahore, near main chowk",1,0
+ORD-100179,Lahore,7820.0,2,fashion,website,11,4,1423,22,0,0,"Shah Rukn-e-Alam near main chowk, Lahore",1,0
+ORD-100180,Lahore,4010.0,2,accessories,whatsapp,5,0,804,12,0,60,"House 863, Street 1, Clifton Block 2, Lahore, near Govt School",0,0
+ORD-100181,Hyderabad,4140.0,1,fashion,marketplace,0,0,11,23,1,0,"Shah Rukn-e-Alam near KFC, Hyderabad",1,0
+ORD-100182,Peshawar,3110.0,1,home,website,8,1,240,5,0,50,"House 158, Street 33, Johar Town, Peshawar, near Govt School",1,0
+ORD-100183,Faisalabad,17440.0,2,electronics,whatsapp,0,0,49,11,0,0,near petrol pump,1,0
+ORD-100184,Hyderabad,2860.0,1,home,social,7,2,41,0,0,10,Flat 15 Johar Town,0,0
+ORD-100185,Karachi,15450.0,2,electronics,marketplace,1,0,256,21,0,40,"House 55, Street 24, Bahria Town, Karachi",1,0
+ORD-100186,Sialkot,9000.0,2,electronics,marketplace,0,0,1,17,0,50,"House 149, Street 26, Model Town, Sialkot",0,0
+ORD-100187,Lahore,4810.0,1,electronics,social,0,0,2,14,0,20,"House 667, Street 18, G-11/2, Lahore, near Govt School",0,0
+ORD-100188,Karachi,2960.0,1,beauty,social,0,0,47,22,0,0,Flat 11 Hayatabad,0,0
+ORD-100189,Rawalpindi,1930.0,2,accessories,social,7,2,88,11,0,60,"House 826, Street 36, Saddar, Rawalpindi, near KFC",1,0
+ORD-100190,Lahore,2720.0,2,fashion,whatsapp,0,0,2,12,0,0,"Cantt near Imtiaz Store, Lahore",0,0
+ORD-100191,Peshawar,1910.0,1,accessories,social,9,0,639,23,0,0,"G-11/2 near main chowk, Peshawar",0,0
+ORD-100192,Hyderabad,12390.0,3,fashion,marketplace,6,1,190,21,0,10,"Gulshan-e-Iqbal near City Hospital, Hyderabad",1,0
+ORD-100193,Gujranwala,4270.0,1,fashion,social,0,0,4,19,1,10,Gujranwala,0,0
+ORD-100194,Karachi,2340.0,1,accessories,whatsapp,2,1,31,22,0,15,"DHA Phase 5 near Bilal Masjid, Karachi",1,1
+ORD-100195,Multan,1800.0,2,accessories,social,6,1,86,20,0,25,"House 674, Street 29, Saddar, Multan",0,0
+ORD-100196,Lahore,6260.0,2,fashion,social,0,0,18,14,0,60,"House 611, Street 35, DHA Phase 5, Lahore",0,0
+ORD-100197,Peshawar,2070.0,1,fashion,social,5,0,95,5,0,40,"Model Town near City Hospital, Peshawar",1,0
+ORD-100198,Quetta,3640.0,2,home,marketplace,0,0,4,15,1,10,"House 313, Street 19, DHA Phase 5, Quetta, near Jamia Masjid",0,0
+ORD-100199,Sialkot,9160.0,1,home,whatsapp,0,0,0,9,1,0,"House 336, Street 31, G-11/2, Sialkot, near petrol pump",1,0

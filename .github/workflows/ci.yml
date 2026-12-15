@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test runner
+        run: pip install pytest
+      - name: Serving code must stay dependency-free (Vercel bundle)
+        run: |
+          if grep -RInE "^\s*(import|from)\s+(numpy|pandas|sklearn|scipy)" api/; then
+            echo "api/ must not import heavy ML libraries"; exit 1
+          fi
+      - name: Unit tests
+        run: pytest tests -q
