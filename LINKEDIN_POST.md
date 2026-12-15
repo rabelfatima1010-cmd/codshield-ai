@@ -22,8 +22,8 @@ So I built a tool that scores every order at checkout and answers three question
 
 Transparency note: there's no public COD returns dataset, so I trained it on 60,000 synthetic orders simulated from real Pakistani COD patterns. The custom version retrains on a store's own order history.
 
-🔗 Live demo: [your Vercel link]
-💻 Code: [your GitHub link]
+🔗 Live demo: https://codshield-ai.vercel.app
+💻 Code: https://github.com/rabelfatima1010-cmd/codshield-ai
 
 If you run an online store, or work with e-commerce brands that struggle with COD returns, I'm offering a version trained on your own data with Shopify/WooCommerce and courier integration. DM me.
 
