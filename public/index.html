@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODShield AI — Predict fake & refused COD orders before you ship</title>
+<meta name="description" content="Machine-learning risk scoring for cash-on-delivery orders. Calibrated return probability, explainable reasons and cost-optimal actions for e-commerce sellers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%2310b981'/></svg>">
+<style>
+:root{
+  --bg:#0b1220;--panel:#111a2e;--panel2:#0f1729;--line:#1f2b45;--text:#e6ecf7;--muted:#8a9bbd;
+  --brand:#10b981;--brand2:#34d399;--low:#10b981;--med:#f59e0b;--high:#ef4444;--accent:#60a5fa;
+  --radius:14px;--font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--font)}
+a{color:var(--brand2);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;font-size:18px;color:var(--text)}
+.logo svg{width:26px;height:26px}
+.logo span b{color:var(--brand)}
+nav .links{display:flex;gap:22px;font-size:14px}
+nav .links a{color:var(--muted)} nav .links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  padding:10px 16px;border-radius:10px;font:600 14px var(--font);cursor:pointer;transition:.15s}
+.btn:hover{border-color:#33456b}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#04241a}
+.btn.primary:hover{background:var(--brand2)}
+.btn.sm{padding:7px 12px;font-size:13px}
+header.hero{padding:64px 0 36px}
+.pill{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--brand2);
+  background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);padding:5px 10px;border-radius:99px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08;margin:16px 0 14px;letter-spacing:-.02em;max-width:860px}
+h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.stat .k{color:var(--muted);font-size:13px}
+section{padding:46px 0}
+h2{font-size:28px;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card h3{margin:0 0 14px;font-size:16px}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 5px;font-weight:600}
+.field{margin-bottom:12px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;
+  padding:9px 11px;font:14px var(--font);outline:none}
+input:focus,select:focus{border-color:var(--brand)}
+.checks{display:flex;gap:18px;margin:4px 0 14px;flex-wrap:wrap}
+.checks label{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:500;font-size:14px;margin:0}
+.checks input{width:16px;height:16px;accent-color:var(--brand)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.result-empty{display:grid;place-items:center;height:100%;min-height:380px;color:var(--muted);text-align:center}
+.gauge{display:flex;align-items:center;gap:22px}
+.gauge svg{width:190px;flex:none}
+.prob{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.band{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.band.low{background:rgba(16,185,129,.15);color:var(--low)}
+.band.medium{background:rgba(245,158,11,.15);color:var(--med)}
+.band.high{background:rgba(239,68,68,.15);color:var(--high)}
+.action{margin:18px 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.action b{font-size:16px}
+.action small{color:var(--muted);display:block}
+.costs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.costs div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--muted)}
+.costs div.best{border-color:var(--brand)}
+.costs b{display:block;color:var(--text);font-size:15px}
+.reason{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:7px 0;font-size:13.5px}
+.reason .lbl b{display:block}
+.reason .lbl small{color:var(--muted);font-size:12px}
+.bar{height:9px;background:var(--panel2);border-radius:99px;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:99px}
+.imp{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.up{color:var(--high)} .down{color:var(--low)}
+details.settings{margin-top:16px}
+details.settings summary{cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:600}
+details.settings .row{margin-top:12px;grid-template-columns:repeat(3,1fr)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}
+.tile{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tile .v{font-size:22px;font-weight:700}
+.tile .k{font-size:12.5px;color:var(--muted)}
+.dropzone{border:1.5px dashed #2c3c60;border-radius:var(--radius);padding:26px;text-align:center;color:var(--muted);transition:.15s}
+.dropzone.over{border-color:var(--brand);background:rgba(16,185,129,.05)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px;justify-content:center}
+.tablewrap{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel2);color:var(--muted);font-weight:600;font-size:12.5px;cursor:pointer;user-select:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.riskcell{display:flex;align-items:center;gap:8px}
+.riskcell .bar{width:70px}
+.tag{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.ship{background:rgba(16,185,129,.12);color:var(--low)}
+.tag.confirm{background:rgba(245,158,11,.12);color:var(--med)}
+.tag.advance{background:rgba(239,68,68,.12);color:var(--high)}
+.mtable td,.mtable th{white-space:normal}
+.mtable td.best{color:var(--brand2);font-weight:700}
+.chart{width:100%;height:auto}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+pre{background:#070c17;border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:13px;color:#c8d3ea}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--med);padding:8px 12px;background:rgba(245,158,11,.06);border-radius:0 8px 8px 0}
+.pricing{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pricing ul{padding-left:18px;color:var(--muted);margin:10px 0 18px}
+.pricing li{margin:4px 0}
+.pricing .pro{border-color:rgba(16,185,129,.5);background:linear-gradient(180deg,rgba(16,185,129,.07),var(--panel))}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:13px}
+.err{color:var(--high);font-size:13px;margin-top:8px}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (max-width:920px){
+  .grid2,.pricing{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  nav .links{display:none}
+  .reason{grid-template-columns:110px 1fr 56px}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#10b981"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#04241a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>COD<b>Shield</b> AI</span>
+    </a>
+    <div class="links">
+      <a href="#score">Score an order</a><a href="#batch">Bulk scoring</a><a href="#model">Model</a><a href="#api">API</a><a href="#pricing">Pricing</a>
+    </div>
+    <a class="btn primary sm" href="#batch">Try with sample orders</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="pill">Machine learning for e-commerce · Cash on Delivery</span>
+    <h1>Stop shipping orders that will <em>come back</em>.</h1>
+    <p class="lead">CODShield AI scores every cash-on-delivery order before dispatch. You get a calibrated return probability, the reasons behind it, and the action that costs you least: ship, confirm by call, or ask for an advance.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn primary" href="#score">Score an order</a>
+      <a class="btn" href="#model">How the model works</a>
+    </div>
+    <div class="stats" id="heroStats">
+      <div class="stat"><div class="v" id="hsSaved">—</div><div class="k">less money lost to returns on held-out test orders</div></div>
+      <div class="stat"><div class="v" id="hsPer1k">—</div><div class="k">saved per 1,000 COD orders</div></div>
+      <div class="stat"><div class="v" id="hsAuc">—</div><div class="k">ROC-AUC (gradient boosting, calibrated)</div></div>
+      <div class="stat"><div class="v" id="hsLat">&lt;1 ms</div><div class="k">per order, pure-Python inference, no GPU</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="score">
+  <div class="wrap">
+    <h2>Score a single order</h2>
+    <p class="sub">Fill in the order the way it arrives from your store, or load a preset.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="presets">
+          <button class="btn sm" data-preset="loyal">Loyal Islamabad customer</button>
+          <button class="btn sm" data-preset="risky">Late-night Instagram order</button>
+          <button class="btn sm" data-preset="mid">New customer, big basket</button>
+        </div>
+        <form id="orderForm" autocomplete="off">
+          <div class="row">
+            <div class="field"><label>City</label><select name="city" id="citySel"></select></div>
+            <div class="field"><label>Order value (PKR)</label><input name="order_value" type="number" min="1" value="4500" required></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Category</label><select name="category">
+              <option value="fashion">Fashion</option><option value="electronics">Electronics</option><option value="beauty">Beauty</option><option value="home">Home</option><option value="accessories">Accessories</option></select></div>
+            <div class="field"><label>Channel</label><select name="channel">
+              <option value="website">Website</option><option value="social">Instagram / Facebook</option><option value="whatsapp">WhatsApp</option><option value="marketplace">Marketplace</option></select></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Items in order</label><input name="items_count" type="number" min="1" value="2"></div>
+            <div class="field"><label>Discount %</label><input name="discount_pct" type="number" min="0" max="100" value="10"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Customer's past orders</label><input name="customer_prior_orders" type="number" min="0" value="0"></div>
+            <div class="field"><label>…of which returned</label><input name="customer_prior_returns" type="number" min="0" value="0"></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>Account age (days)</label><input name="account_age_days" type="number" min="0" value="3"></div>
+            <div class="field"><label>Order hour (0–23)</label><input name="order_hour" type="number" min="0" max="23" value="21"></div>
+          </div>
+          <div class="field"><label>Delivery address</label><input name="address" value="Johar Town near Imtiaz Store, Lahore"></div>
+          <div class="checks">
+            <label><input type="checkbox" name="phone_verified"> Phone verified (OTP / WhatsApp)</label>
+            <label><input type="checkbox" name="partial_advance"> Partial advance paid</label>
+            <label><input type="checkbox" name="is_weekend"> Weekend</label>
+          </div>
+          <button class="btn primary" type="submit" id="scoreBtn">Score order</button>
+          <div class="err" id="scoreErr"></div>
+          <details class="settings">
+            <summary>Your business costs (used to choose the action)</summary>
+            <div class="row">
+              <div class="field"><label>Cost of one return (PKR)</label><input id="c_return" type="number" min="0" value="600"></div>
+              <div class="field"><label>Gross margin %</label><input id="c_margin" type="number" min="0" max="100" value="30"></div>
+              <div class="field"><label>Cost per confirm call (PKR)</label><input id="c_call" type="number" min="0" value="60"></div>
+            </div>
+          </details>
+        </form>
+      </div>
+      <div class="card" id="resultCard">
+        <div class="result-empty" id="resultEmpty">
+          <div><svg width="54" height="54" viewBox="0 0 32 32" style="opacity:.5"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="none" stroke="#8a9bbd" stroke-width="1.5"/></svg>
+          <p>Score an order to see its return risk,<br>the recommended action and why.</p></div>
+        </div>
+        <div id="result" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="batch">
+  <div class="wrap">
+    <h2>Score a whole day of orders</h2>
+    <p class="sub">Upload a CSV export from Shopify, WooCommerce or your own sheet. Up to 2,000 orders at a time; the file stays in your browser until you score it.</p>
+    <div class="card">
+      <div class="dropzone" id="drop">
+        <b>Drop a CSV here</b> or choose a file<br>
+        <small>Columns: city, order_value, items_count, category, channel, customer_prior_orders, customer_prior_returns, account_age_days, order_hour, is_weekend, discount_pct, address, phone_verified, partial_advance</small>
+        <div class="toolbar">
+          <label class="btn sm" style="margin:0">Choose CSV<input type="file" id="file" accept=".csv,text/csv" hidden></label>
+          <button class="btn sm primary" id="sampleBtn">Use 200 sample orders</button>
+          <a class="btn sm" href="sample_orders.csv" download>Download template</a>
+        </div>
+      </div>
+      <div class="err" id="batchErr"></div>
+      <div id="batchOut" hidden>
+        <div class="tiles" id="tiles"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap">
+          <div style="color:var(--muted);font-size:13.5px">Click a column header to sort. Highest risk first.</div>
+          <button class="btn sm" id="dlBtn">Download scored CSV</button>
+        </div>
+        <div class="tablewrap"><table id="tbl"></table></div>
+        <div class="card" id="driftCard" style="margin-top:18px;background:var(--panel2)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0">Data drift monitor <small style="color:var(--muted);font-weight:500">· Population Stability Index vs. training data</small></h3>
+            <span id="driftBadge" class="band"></span>
+          </div>
+          <p id="driftAdvice" style="color:var(--muted);font-size:13.5px;margin:8px 0 12px"></p>
+          <div id="driftBars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <h2>Under the hood</h2>
+    <p class="sub">A gradient-boosted tree model with isotonic calibration, compared against a logistic-regression baseline and evaluated on orders it never saw during training.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Held-out test metrics</h3>
+        <table class="mtable" id="metricsTbl"></table>
+        <p class="note" style="margin-top:16px" id="dataNote"></p>
+      </div>
+      <div class="card">
+        <h3>Calibration: predicted vs actual return rate</h3>
+        <svg class="chart" id="calChart" viewBox="0 0 520 260"></svg>
+        <div class="legend"><span><i style="background:#60a5fa"></i>Predicted</span><span><i style="background:#10b981"></i>Actual</span></div>
+        <p style="color:var(--muted);font-size:13px;margin:10px 0 0">When the model says 40%, about 40% of those orders really come back. That's what makes cost-based decisions possible.</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>What drives return risk (global importance)</h3>
+        <div id="impChart"></div>
+      </div>
+      <div class="card">
+        <h3>Business impact on 12,000 test orders</h3>
+        <div id="bizImpact"></div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card">
+        <h3>Cumulative gains: how many returns you catch by reviewing the riskiest orders first</h3>
+        <svg class="chart" id="gainsChart" viewBox="0 0 520 280"></svg>
+        <div class="legend"><span><i style="background:#10b981"></i>CODShield ranking</span><span><i style="background:#8a9bbd"></i>Random review</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+          <h3 style="margin:0">Performance by segment</h3>
+          <div id="segTabs" style="display:flex;gap:6px"></div>
+        </div>
+        <div class="tablewrap" style="max-height:300px"><table id="segTbl" class="mtable"></table></div>
+        <p style="color:var(--muted);font-size:12.5px;margin:10px 0 0">Checks the model is reliable across every city, channel and category, not only on average. Predicted vs. actual rates should be close in each row.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Pipeline</h3>
+      <svg viewBox="0 0 1100 120" class="chart" aria-label="Pipeline diagram">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#8a9bbd"/></marker></defs>
+        <g font-family="var(--font)" font-size="13" fill="#e6ecf7" text-anchor="middle">
+          <g><rect x="5" y="30" width="160" height="60" rx="10" fill="#0f1729" stroke="#1f2b45"/><text x="85" y="56">Order (JSON / CSV)</text><text x="85" y="74" fill="#8a9bbd" font-size="11">validation</text></g>
+          <g><rect x="195" y="30" width="170" height="60" rx="10" fill="#0f1729" stroke="#1f2b45"/><text x="280" y="56">Feature engineering</text><text x="280" y="74" fill="#8a9bbd" font-size="11">39 features, shared train/serve</text></g>
+          <g><rect x="395" y="30" width="170" height="60" rx="10" fill="#0f1729" stroke="#10b981"/><text x="480" y="56">Gradient Boosting</text><text x="480" y="74" fill="#8a9bbd" font-size="11">300 trees, depth 4</text></g>
+          <g><rect x="595" y="30" width="150" height="60" rx="10" fill="#0f1729" stroke="#1f2b45"/><text x="670" y="56">Isotonic calibration</text><text x="670" y="74" fill="#8a9bbd" font-size="11">true probabilities</text></g>
+          <g><rect x="775" y="30" width="150" height="60" rx="10" fill="#0f1729" stroke="#1f2b45"/><text x="850" y="56">Expected-cost policy</text><text x="850" y="74" fill="#8a9bbd" font-size="11">ship / confirm / advance</text></g>
+          <g><rect x="955" y="30" width="140" height="60" rx="10" fill="#0f1729" stroke="#1f2b45"/><text x="1025" y="56">Explanations</text><text x="1025" y="74" fill="#8a9bbd" font-size="11">per-order reasons</text></g>
+          <g stroke="#8a9bbd" stroke-width="1.5" marker-end="url(#ar)"><line x1="165" y1="60" x2="193" y2="60"/><line x1="365" y1="60" x2="393" y2="60"/><line x1="565" y1="60" x2="593" y2="60"/><line x1="745" y1="60" x2="773" y2="60"/><line x1="925" y1="60" x2="953" y2="60"/></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="api">
+  <div class="wrap">
+    <h2>REST API</h2>
+    <p class="sub">The same model behind this page, ready to plug into a store's order webhook.</p>
+    <pre id="apiExample">curl -X POST https://YOUR-DEPLOYMENT.vercel.app/api/predict \
+  -H "Content-Type: application/json" \
+  -d '{
+    "order": {
+      "order_id": "ORD-1042", "city": "Multan", "order_value": 7800, "items_count": 3,
+      "category": "fashion", "channel": "social", "customer_prior_orders": 0,
+      "customer_prior_returns": 0, "account_age_days": 1, "order_hour": 1,
+      "discount_pct": 40, "address": "near main chowk", "phone_verified": false
+    },
+    "costs": { "return_cost": 650, "margin_pct": 28 }
+  }'</pre>
+    <p style="color:var(--muted);font-size:13.5px">Send <code>{"orders": [...]}</code> for up to 2,000 orders per call. <code>GET /api/model</code> returns the model card.</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>For online stores</h2>
+    <p class="sub">Start free. Move to a model trained on your own order history when you're ready.</p>
+    <div class="pricing">
+      <div class="card">
+        <h3>Free</h3>
+        <ul><li>Single and bulk CSV scoring</li><li>Pre-trained model on Pakistani COD order patterns</li><li>Reasons and recommended action for every order</li><li>REST API</li></ul>
+        <a class="btn" href="#batch">Start scoring</a>
+      </div>
+      <div class="card pro">
+        <h3>Pro: trained on your store</h3>
+        <ul><li>Model retrained on your own orders and courier outcomes</li><li>Shopify / WooCommerce / courier API integration</li><li>Automatic WhatsApp confirmation for risky orders</li><li>Blacklist and repeat-refuser detection across phone numbers</li><li>Monthly retraining and drift monitoring dashboard</li></ul>
+        <a class="btn primary" id="contactBtn" href="#">Request a demo</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <span>CODShield AI · Python · scikit-learn · Vercel serverless</span>
+    <span id="ver"></span>
+  </div>
+</footer>
+
+<script>
+// ---- Edit this to your LinkedIn profile / contact page ----
+const CONTACT_URL = "https://www.linkedin.com/";
+
+const CITIES = ["Karachi","Lahore","Islamabad","Rawalpindi","Faisalabad","Multan","Peshawar","Quetta","Hyderabad","Sialkot","Gujranwala","Other"];
+const ACTION_HINT = {
+  ship: "Expected loss is low. Dispatch normally.",
+  confirm: "A quick call or WhatsApp check is cheaper than the expected return.",
+  advance: "Return risk is high enough that asking for an advance costs less, even if some genuine buyers walk away."
+};
+const PRESETS = {
+  loyal: {city:"Islamabad",order_value:2800,items_count:1,category:"home",channel:"website",customer_prior_orders:11,customer_prior_returns:0,account_age_days:820,order_hour:13,discount_pct:0,address:"House 21, Street 7, G-11/2, Islamabad",phone_verified:true,partial_advance:false,is_weekend:false},
+  risky: {city:"Other",order_value:6200,items_count:2,category:"fashion",channel:"social",customer_prior_orders:0,customer_prior_returns:0,account_age_days:0,order_hour:2,discount_pct:50,address:"near masjid",phone_verified:false,partial_advance:false,is_weekend:true},
+  mid: {city:"Karachi",order_value:16500,items_count:4,category:"electronics",channel:"whatsapp",customer_prior_orders:1,customer_prior_returns:0,account_age_days:20,order_hour:19,discount_pct:15,address:"Flat 4, Block 13, Gulshan-e-Iqbal, Karachi",phone_verified:true,partial_advance:false,is_weekend:false}
+};
+
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const pct = (n,d=0) => (n*100).toFixed(d)+"%";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bandColor = b => ({low:"var(--low)",medium:"var(--med)",high:"var(--high)"}[b]);
+
+$("#contactBtn").href = CONTACT_URL;
+$("#citySel").innerHTML = CITIES.map(c => `<option>${c}</option>`).join("");
+$("#citySel").value = "Lahore";
+
+function costs(){
+  return {return_cost:+$("#c_return").value||0, margin_pct:+$("#c_margin").value||0, call_cost:+$("#c_call").value||0};
+}
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {});
+  const data = await r.json().catch(() => ({error:"Unexpected server response"}));
+  if(!r.ok) throw new Error(data.error || `Request failed (${r.status})`);
+  return data;
+}
+
+// ---------------- single order ----------------
+function readForm(){
+  const f = new FormData($("#orderForm")), o = {};
+  for(const [k,v] of f.entries()) o[k] = v;
+  for(const k of ["phone_verified","partial_advance","is_weekend"]) o[k] = $(`[name=${k}]`).checked;
+  o.order_id = "WEB-" + Date.now().toString().slice(-6);
+  return o;
+}
+function fillForm(p){
+  for(const [k,v] of Object.entries(p)){
+    const el = $(`[name=${k}]`); if(!el) continue;
+    if(el.type === "checkbox") el.checked = !!v; else el.value = v;
+  }
+}
+document.querySelectorAll("[data-preset]").forEach(b => b.addEventListener("click", e => {
+  e.preventDefault(); fillForm(PRESETS[b.dataset.preset]); $("#orderForm").requestSubmit();
+}));
+
+function gauge(p, band){
+  const a = Math.PI * (1 - p), r = 80, cx = 95, cy = 95;
+  const x = cx + r*Math.cos(a), y = cy - r*Math.sin(a);
+  return `<svg viewBox="0 0 190 110"><path d="M15 95 A80 80 0 0 1 175 95" fill="none" stroke="#1f2b45" stroke-width="14" stroke-linecap="round"/>
+    <path d="M15 95 A80 80 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="${bandColor(band)}" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#fff"/></svg>`;
+}
+
+function renderResult(r, c){
+  const max = Math.max(...r.reasons.map(x => Math.abs(x.impact)), .01);
+  const ec = r.expected_cost;
+  $("#resultEmpty").hidden = true;
+  const el = $("#result"); el.hidden = false;
+  el.innerHTML = `
+    <div class="gauge">${gauge(r.return_probability, r.risk_band)}
+      <div><div class="prob">${pct(r.return_probability,1)}</div>
+      <div style="color:var(--muted);font-size:13.5px">chance this order is refused or returned</div>
+      <span class="band ${r.risk_band}">${r.risk_band} risk</span></div></div>
+    <div class="action"><div><small>Recommended action</small><b>${esc(r.action_label)}</b><small>${ACTION_HINT[r.action]}</small></div>
+      <span class="tag ${r.action}">saves ~PKR ${fmt(r.expected_saving)}</span></div>
+    <div class="costs">
+      ${["ship","confirm","advance"].map(a => `<div class="${a===r.action?"best":""}">Expected cost if you ${a==="ship"?"ship":a==="confirm"?"call first":"ask advance"}<b>PKR ${fmt(ec[a])}</b></div>`).join("")}
+    </div>
+    <h3 style="margin-bottom:6px">Why the model thinks so</h3>
+    ${r.reasons.map(x => {
+      const w = Math.abs(x.impact)/max*50, up = x.impact > 0;
+      return `<div class="reason"><div class="lbl"><b>${esc(x.label)}</b><small>${esc(x.detail)}</small></div>
+        <div class="bar"><i style="background:${up?"var(--high)":"var(--low)"};${up?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></i>
+        <i style="left:50%;width:1px;background:#33456b"></i></div>
+        <div class="imp ${up?"up":"down"}">${up?"▲":"▼"} ${Math.abs(x.impact).toFixed(2)}</div></div>`;
+    }).join("")}
+    <p style="color:var(--muted);font-size:12px;margin:10px 0 0">Impacts are in log-odds and add up exactly to the model's score (tree path attribution).</p>`;
+}
+
+$("#orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#scoreErr").textContent = "";
+  const btn = $("#scoreBtn"); btn.disabled = true; btn.innerHTML = `<span class="spin"></span> Scoring…`;
+  try{
+    const c = costs();
+    const d = await api("/api/predict", {order: readForm(), costs: c});
+    if(d.errors.length) throw new Error(d.errors[0].error);
+    renderResult(d.results[0], c);
+    if(innerWidth < 920) $("#resultCard").scrollIntoView({behavior:"smooth"});
+  }catch(err){ $("#scoreErr").textContent = err.message; }
+  finally{ btn.disabled = false; btn.textContent = "Score order"; }
+});
+
+// ---------------- batch ----------------
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", q = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if(q){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if(ch === '"') q = true;
+    else if(ch === ","){ row.push(cell); cell = ""; }
+    else if(ch === "\n" || ch === "\r"){
+      if(ch === "\r" && text[i+1] === "\n") i++;
+      row.push(cell); cell = ""; if(row.some(v => v !== "")) rows.push(row); row = [];
+    } else cell += ch;
+  }
+  row.push(cell); if(row.some(v => v !== "")) rows.push(row);
+  if(rows.length < 2) throw new Error("CSV needs a header row and at least one order");
+  const head = rows[0].map(h => h.trim().toLowerCase().replace(/^﻿/, ""));
+  return rows.slice(1).map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] ?? "").trim()])));
+}
+const toCSV = rows => rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g,'""')}"` : v).join(",")).join("\n");
+
+let batch = null, sortKey = "return_probability", sortDir = -1;
+
+async function scoreBatch(text){
+  $("#batchErr").textContent = "";
+  try{
+    const orders = parseCSV(text);
+    if(orders.length > 2000) throw new Error(`File has ${orders.length} orders; the free version scores up to 2,000 at a time.`);
+    $("#sampleBtn").innerHTML = `<span class="spin"></span> Scoring ${orders.length} orders…`;
+    const d = await api("/api/predict", {orders, costs: costs()});
+    d.results.forEach(r => { r.input = orders[r.row]; });
+    batch = d; renderBatch();
+  }catch(err){ $("#batchErr").textContent = err.message; }
+  finally{ $("#sampleBtn").textContent = "Use 200 sample orders"; }
+}
+
+function renderBatch(){
+  const s = batch.summary, $out = $("#batchOut"); $out.hidden = false;
+  const tiles = [
+    [fmt(s.orders_scored), "orders scored" + (s.orders_rejected ? ` (${s.orders_rejected} rejected)` : "")],
+    [fmt(s.expected_returns), "expected returns if you ship everything"],
+    [fmt(s.by_action.confirm), "to confirm by call / WhatsApp"],
+    [fmt(s.by_action.advance), "to ask for an advance"],
+    ["PKR " + fmt(s.expected_saving), "expected saving on this batch"],
+  ];
+  $("#tiles").innerHTML = tiles.map(([v,k],i) => `<div class="tile"><div class="v" ${i===4?'style="color:var(--brand2)"':""}>${v}</div><div class="k">${k}</div></div>`).join("");
+  if(batch.errors.length) $("#batchErr").textContent = `Skipped ${batch.errors.length} row(s). First problem: row ${batch.errors[0].row + 2}: ${batch.errors[0].error}`;
+  drawTable();
+  renderDrift(batch.drift);
+}
+
+const COLS = [
+  ["order_id","Order"],["city","City"],["order_value","Value (PKR)"],["channel","Channel"],
+  ["return_probability","Return risk"],["action","Action"],["expected_saving","Saving (PKR)"],["top_reason","Top reason"]
+];
+function cellVal(r, k){
+  if(k === "city" || k === "channel" || k === "order_value") return r.input[k];
+  if(k === "top_reason") return r.reasons.find(x => x.impact > 0)?.label || "—";
+  if(k === "order_id") return r.order_id || `row ${r.row + 2}`;
+  return r[k];
+}
+function drawTable(){
+  const rows = [...batch.results].sort((a,b) => {
+    const x = cellVal(a, sortKey), y = cellVal(b, sortKey);
+    return (isNaN(+x) || isNaN(+y) ? String(x).localeCompare(String(y)) : (+x) - (+y)) * sortDir;
+  });
+  $("#tbl").innerHTML = `<thead><tr>${COLS.map(([k,l]) => `<th data-k="${k}">${l}${k===sortKey?(sortDir<0?" ↓":" ↑"):""}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${esc(cellVal(r,"order_id"))}</td><td>${esc(r.input.city)}</td><td>${fmt(+r.input.order_value)}</td><td>${esc(r.input.channel)}</td>
+      <td><div class="riskcell"><div class="bar"><i style="left:0;width:${r.return_probability*100}%;background:${bandColor(r.risk_band)}"></i></div>${pct(r.return_probability)}</div></td>
+      <td><span class="tag ${r.action}">${esc(r.action_label)}</span></td><td>${fmt(r.expected_saving)}</td><td>${esc(cellVal(r,"top_reason"))}</td></tr>`).join("") + "</tbody>";
+  document.querySelectorAll("#tbl th").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; sortDir = (k === sortKey) ? -sortDir : -1; sortKey = k; drawTable();
+  });
+}
+
+$("#dlBtn").onclick = () => {
+  const head = ["order_id","city","order_value","return_probability","risk_band","action","expected_saving","reason_1","reason_2","reason_3"];
+  const rows = batch.results.map(r => [r.order_id, r.input.city, r.input.order_value, r.return_probability, r.risk_band, r.action, r.expected_saving,
+    ...[0,1,2].map(i => r.reasons[i] ? `${r.reasons[i].label} (${r.reasons[i].direction})` : "")]);
+  const url = URL.createObjectURL(new Blob([toCSV([head, ...rows])], {type:"text/csv"}));
+  Object.assign(document.createElement("a"), {href:url, download:"codshield_scored_orders.csv"}).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+$("#sampleBtn").onclick = async e => { e.preventDefault(); scoreBatch(await (await fetch("sample_orders.csv")).text()); };
+$("#file").onchange = async e => { const f = e.target.files[0]; if(f) scoreBatch(await f.text()); e.target.value = ""; };
+const drop = $("#drop");
+["dragenter","dragover"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", async e => { const f = e.dataTransfer.files[0]; if(f) scoreBatch(await f.text()); });
+
+// ---------------- model card ----------------
+function renderCard(card){
+  const m = card.metrics, b = card.business_impact_test_set;
+  $("#hsSaved").textContent = b.saved_pct + "%";
+  $("#hsPer1k").textContent = "PKR " + fmt(b.saved_per_1000_orders_pkr);
+  $("#hsAuc").textContent = m.gbm_calibrated.roc_auc.toFixed(3);
+  $("#ver").textContent = `Model v${card.version} · trained ${card.trained_at}`;
+
+  const rows = [["roc_auc","ROC-AUC ↑",3],["pr_auc","PR-AUC ↑",3],["brier","Brier score ↓",4],["log_loss","Log loss ↓",4],["recall_at_top20pct","Returns caught in top 20% riskiest ↑",3]];
+  const models = [["logistic_regression","Logistic reg."],["gbm_raw","GBM"],["gbm_calibrated","GBM + calibration"]];
+  $("#metricsTbl").innerHTML = `<thead><tr><th>Metric</th>${models.map(([,l]) => `<th>${l}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(([k,l,d]) => {
+      const vals = models.map(([mk]) => m[mk][k]);
+      const best = l.includes("↓") ? Math.min(...vals) : Math.max(...vals);
+      return `<tr><td>${l}</td>${vals.map(v => `<td class="${v===best?"best":""}">${v.toFixed(d)}</td>`).join("")}</tr>`;
+    }).join("") + (card.cross_validation ? `<tr><td>5-fold CV ROC-AUC (mean ± std)</td>
+      <td>${card.cross_validation.logistic_regression.roc_auc_mean.toFixed(3)} ± ${card.cross_validation.logistic_regression.roc_auc_std.toFixed(3)}</td>
+      <td class="best">${card.cross_validation.gbm.roc_auc_mean.toFixed(3)} ± ${card.cross_validation.gbm.roc_auc_std.toFixed(3)}</td><td>—</td></tr>` : "") + "</tbody>";
+  if(card.gains) renderGains(card.gains);
+  if(card.segments) renderSegments(card.segments, "city");
+  $("#dataNote").innerHTML = `Trained on ${fmt(card.dataset.rows)} <b>synthetic</b> orders (${pct(card.dataset.return_rate,1)} return rate) generated from Pakistani COD return patterns. No public COD dataset exists. In production, the Pro version retrains on the store's own order history.`;
+
+  // calibration chart
+  const cc = card.calibration_curve, W = 520, H = 260, pl = 40, pb = 34, pt = 10, bw = (W - pl - 10) / cc.length;
+  const y = v => H - pb - v * (H - pb - pt);
+  let svg = "";
+  for(let t = 0; t <= 1.001; t += .25) svg += `<line x1="${pl}" x2="${W-10}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2b45"/><text x="${pl-6}" y="${y(t)+4}" fill="#8a9bbd" font-size="11" text-anchor="end">${t*100}%</text>`;
+  cc.forEach((c,i) => {
+    const x = pl + i*bw + 6, w = (bw - 14) / 2;
+    svg += `<rect x="${x}" y="${y(c.predicted)}" width="${w}" height="${H-pb-y(c.predicted)}" rx="3" fill="#60a5fa"><title>Predicted ${pct(c.predicted,1)}</title></rect>`;
+    svg += `<rect x="${x+w+2}" y="${y(c.actual)}" width="${w}" height="${H-pb-y(c.actual)}" rx="3" fill="#10b981"><title>Actual ${pct(c.actual,1)} (n=${c.n})</title></rect>`;
+    svg += `<text x="${x+w}" y="${H-pb+16}" fill="#8a9bbd" font-size="10.5" text-anchor="middle">${c.bin.replace(/0\./g,".")}</text>`;
+  });
+  $("#calChart").innerHTML = svg;
+
+  const imax = card.importance[0].share;
+  $("#impChart").innerHTML = card.importance.map(i => `<div class="reason" style="grid-template-columns:150px 1fr 50px">
+    <div class="lbl"><b>${esc(i.label)}</b></div><div class="bar"><i style="left:0;width:${i.share/imax*100}%;background:var(--accent)"></i></div>
+    <div class="imp">${pct(i.share,1)}</div></div>`).join("");
+
+  const a = b.actions;
+  $("#bizImpact").innerHTML = `
+    <div class="tiles" style="grid-template-columns:1fr 1fr;margin-top:0">
+      <div class="tile"><div class="k">Return losses: ship everything</div><div class="v">PKR ${fmt(b.loss_ship_all_pkr)}</div></div>
+      <div class="tile"><div class="k">Return losses: with CODShield</div><div class="v" style="color:var(--brand2)">PKR ${fmt(b.loss_with_codshield_pkr)}</div></div>
+    </div>
+    <p style="margin:0 0 12px">Net saving <b style="color:var(--brand2)">PKR ${fmt(b.saved_pkr)}</b> (${b.saved_pct}%) across ${fmt(b.orders)} orders. That counts call costs and the margin lost when genuine buyers decline to pay an advance.</p>
+    <div style="display:flex;height:12px;border-radius:99px;overflow:hidden;margin-bottom:8px">
+      <i style="width:${a.ship/b.orders*100}%;background:var(--low)"></i><i style="width:${a.confirm/b.orders*100}%;background:var(--med)"></i><i style="width:${a.advance/b.orders*100}%;background:var(--high)"></i></div>
+    <div class="legend"><span><i style="background:var(--low)"></i>Ship ${fmt(a.ship)}</span><span><i style="background:var(--med)"></i>Confirm ${fmt(a.confirm)}</span><span><i style="background:var(--high)"></i>Advance ${fmt(a.advance)}</span></div>
+    <p style="color:var(--muted);font-size:12.5px;margin-top:12px">Defaults: PKR 600 per return, 30% margin, PKR 60 per confirmation call, 40% of returns prevented by a call, 25% of genuine buyers abandon when asked for an advance. All of these can be changed per request.</p>`;
+}
+
+function renderGains(g){
+  const W = 520, H = 280, pl = 44, pb = 36, pt = 12, pr = 14;
+  const x = v => pl + v/100*(W-pl-pr), y = v => H - pb - v/100*(H-pb-pt);
+  const pts = [{reviewed_pct:0,returns_caught_pct:0}, ...g];
+  let s = "";
+  for(let t = 0; t <= 100; t += 25){
+    s += `<line x1="${pl}" x2="${W-pr}" y1="${y(t)}" y2="${y(t)}" stroke="#1f2b45"/><text x="${pl-6}" y="${y(t)+4}" fill="#8a9bbd" font-size="11" text-anchor="end">${t}%</text>`;
+    s += `<text x="${x(t)}" y="${H-pb+16}" fill="#8a9bbd" font-size="11" text-anchor="middle">${t}%</text>`;
+  }
+  s += `<text x="${(pl+W-pr)/2}" y="${H-4}" fill="#8a9bbd" font-size="11" text-anchor="middle">Share of orders reviewed (riskiest first)</text>`;
+  s += `<line x1="${x(0)}" y1="${y(0)}" x2="${x(100)}" y2="${y(100)}" stroke="#8a9bbd" stroke-dasharray="4 4"/>`;
+  const path = pts.map((p,i) => `${i?"L":"M"}${x(p.reviewed_pct).toFixed(1)} ${y(p.returns_caught_pct).toFixed(1)}`).join(" ");
+  s += `<path d="${path} L${x(100)} ${y(0)} L${x(0)} ${y(0)}Z" fill="rgba(16,185,129,.12)"/><path d="${path}" fill="none" stroke="#10b981" stroke-width="2.5"/>`;
+  g.forEach(p => s += `<circle cx="${x(p.reviewed_pct)}" cy="${y(p.returns_caught_pct)}" r="3.5" fill="#10b981"><title>Review ${p.reviewed_pct}% → catch ${p.returns_caught_pct}% of returns</title></circle>`);
+  const g30 = g.find(p => p.reviewed_pct === 30);
+  if(g30) s += `<text x="${x(30)+8}" y="${y(g30.returns_caught_pct)-10}" fill="#e6ecf7" font-size="12" font-weight="600">Top 30% → ${g30.returns_caught_pct}% of returns</text>`;
+  $("#gainsChart").innerHTML = s;
+}
+
+function renderSegments(segs, key){
+  $("#segTabs").innerHTML = Object.keys(segs).map(k => `<button class="btn sm${k===key?" primary":""}" data-seg="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("");
+  document.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => renderSegments(segs, b.dataset.seg));
+  $("#segTbl").innerHTML = `<thead><tr><th>${key[0].toUpperCase()+key.slice(1)}</th><th>Orders</th><th>Actual return rate</th><th>Predicted</th><th>ROC-AUC</th></tr></thead><tbody>` +
+    segs[key].map(r => `<tr><td>${esc(r.segment)}</td><td>${fmt(r.n)}</td><td>${pct(r.return_rate,1)}</td><td>${pct(r.avg_predicted,1)}</td><td>${r.roc_auc == null ? "—" : r.roc_auc.toFixed(3)}</td></tr>`).join("") + "</tbody>";
+}
+
+function renderDrift(d){
+  const card = $("#driftCard");
+  if(!d || !d.available){
+    $("#driftBadge").className = "band"; $("#driftBadge").textContent = "";
+    $("#driftAdvice").textContent = `Drift check runs on batches of 50+ valid orders (${d ? d.n : 0} in this batch).`;
+    $("#driftBars").innerHTML = ""; return;
+  }
+  const cls = {stable:"low", moderate:"medium", significant:"high"};
+  $("#driftBadge").className = "band " + cls[d.overall];
+  $("#driftBadge").textContent = d.overall === "stable" ? "No drift" : d.overall + " drift";
+  $("#driftAdvice").textContent = d.advice;
+  const max = Math.max(0.3, ...d.features.map(f => f.psi));
+  $("#driftBars").innerHTML = d.features.map(f => `<div class="reason" style="grid-template-columns:170px 1fr 90px">
+    <div class="lbl"><b>${esc(f.label)}</b></div>
+    <div class="bar"><i style="left:0;width:${Math.min(f.psi/max,1)*100}%;background:${bandColor(cls[f.status])}"></i>
+      <i style="left:${0.1/max*100}%;width:1px;background:#33456b"></i><i style="left:${0.25/max*100}%;width:1px;background:#33456b"></i></div>
+    <div class="imp">PSI ${f.psi.toFixed(3)}</div></div>`).join("") +
+    `<p style="color:var(--muted);font-size:12px;margin:8px 0 0">Guide lines at PSI 0.10 (moderate) and 0.25 (significant, retrain recommended).</p>`;
+}
+
+$("#apiExample").textContent =$("#apiExample").textContent.replace("https://YOUR-DEPLOYMENT.vercel.app", location.origin.startsWith("http") ? location.origin : "https://YOUR-DEPLOYMENT.vercel.app");
+api("/api/model").then(renderCard).catch(() => { $("#metricsTbl").innerHTML = "<tr><td>Model card unavailable.</td></tr>"; });
+</script>
+</body>
+</html>
