@@ -14,7 +14,7 @@ In Pakistan, roughly 20–35% of COD e-commerce orders are refused at the door o
 
 [![CI](https://github.com/rabelfatima1010-cmd/codshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rabelfatima1010-cmd/codshield-ai/actions) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange) ![Vercel](https://img.shields.io/badge/deploy-Vercel-black)
 
-**Live demo:** `https://<your-deployment>.vercel.app` · **API:** `POST /api/predict`
+**Live demo:** `https://codshield-ai.vercel.app` · **API:** `POST /api/predict`
 
 ---
 
@@ -117,7 +117,7 @@ python dev_server.py                      # http://localhost:8000
 ## API
 
 ```bash
-curl -X POST https://<your-deployment>.vercel.app/api/predict \
+curl -X POST https://codshield-ai.vercel.app/api/predict \
   -H "Content-Type: application/json" \
   -d '{"order": {"city":"Multan","order_value":7800,"items_count":3,"category":"fashion",
        "channel":"social","customer_prior_orders":0,"customer_prior_returns":0,
