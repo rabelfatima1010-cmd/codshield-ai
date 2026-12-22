@@ -14,7 +14,9 @@ In Pakistan, roughly 20–35% of COD e-commerce orders are refused at the door o
 
 [![CI](https://github.com/rabelfatima1010-cmd/codshield-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/rabelfatima1010-cmd/codshield-ai/actions) ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue) ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange) ![Vercel](https://img.shields.io/badge/deploy-Vercel-black)
 
-**Live demo:** `https://codshield-ai.vercel.app` · **API:** `POST /api/predict`
+[![Live demo](https://img.shields.io/badge/Live%20demo-codshield--ai.vercel.app-10b981?style=for-the-badge)](https://codshield-ai.vercel.app) · **API:** `POST /api/predict`
+
+![CODShield AI dashboard](docs/screenshot.png)
 
 ---
 
@@ -151,3 +153,13 @@ Send `{"orders": [...]}` to score up to 2,000 orders per request. Every field ex
 ## Tech
 
 Python · scikit-learn (GradientBoosting, IsotonicRegression, LogisticRegression) · NumPy · pandas · Vercel serverless Python · vanilla JS dashboard
+
+## Author
+
+**Rabel Fatima** · AI Engineer (AI Agents, RAG & Automation)
+
+[Portfolio](https://rabel-fatima.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/rabelfatima/) · [GitHub](https://github.com/rabelfatima1010-cmd)
+
+## License
+
+MIT, see [LICENSE](LICENSE).
